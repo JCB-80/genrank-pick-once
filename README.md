@@ -193,6 +193,7 @@ docs/screenshots/               대표 스크린샷
   - 플로우: 홈에서 상황·예산 선택 → 판정(10만원→예산 맞춤 대안 The History of Whoo, 20만원→오늘 살 1개 설화수) → 답변 원문 펼침 → 서버 최신 판 확인 → 브랜드 페이지 → 에어프라이어 3만원(홈플래닛) → 부모님 건강 선물(오늘은 사지 마세요) → 직접 입력 75,000원(가까운 칸 5만원). **ALL PASS**.
   - 상황 6 × 예산 17 조합 전부 200 응답·판정 표 출력 확인.
 - 키 점검: `data/snapshot.json`·`out/`·`.next/static` 에 실제 키 문자열 0건 (`genrank-live.ts`·`refresh-data.mjs` 는 `process.env.GENRANK_API_KEY` 만 읽음).
+- **라이브 URL 검증 (2026-12-23 17:32 KST)** — `BASE_URL=https://jcb-80.github.io BASE_PATH=/genrank-pick-once node scripts/e2e.mjs` → **ALL PASS** (320/390/430px 12개 페이지 넘침 0·콘솔 오류 0, 플로우 8단계). `sitemap.xml` 49개 URL 전수 200. 스크린샷: `docs/screenshots/`.
 
 ## 10. 배포
 
