@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fapi\u002Flive\u002Fquestion\u002F[slug]","\u002Fbrand\u002F[slug]","\u002Fcategory\u002F[key]","\u002Fpick\u002F[scenario]","\u002Fpick\u002F[scenario]\u002F[budget]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()
