@@ -1,0 +1,26 @@
+{
+  "name": "genrank-pick-once",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3100",
+    "build": "next build",
+    "build:pages": "NEXT_EXPORT=1 next build",
+    "start": "next start -p 3100",
+    "refresh": "node scripts/refresh-data.mjs",
+    "test:e2e": "node scripts/e2e.mjs",
+    "og": "node scripts/make-og.mjs"
+  },
+  "dependencies": {
+    "next": "^15.5.31",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.65.2",
+    "typescript": "^5.9.3"
+  }
+}

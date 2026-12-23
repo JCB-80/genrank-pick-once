@@ -1,0 +1,26 @@
+{
+  "source": "sample",
+  "label": "지글 마트 시세 어댑터 (샘플)",
+  "updatedAt": "샘플 값",
+  "note": "실제 마트·온라인 최저가가 아닙니다. 지글 시세 API(ZIGGL_API_URL) 연동 전까지 판정 규칙을 시험하는 예시 가격대입니다.",
+  "items": {
+    "parents-beauty:sulwhasoo": { "min": 120000, "max": 180000, "unit": "기획세트", "basis": "온라인 최저가 밴드 예시" },
+    "parents-beauty:whoo": { "min": 95000, "max": 150000, "unit": "2종 세트", "basis": "온라인 최저가 밴드 예시" },
+    "parents-beauty:iope": { "min": 45000, "max": 80000, "unit": "기초 세트", "basis": "온라인 최저가 밴드 예시" },
+    "parents-health:kgc": { "min": 40000, "max": 60000, "unit": "30포", "basis": "온라인 최저가 밴드 예시" },
+    "parents-health:omron": { "min": 60000, "max": 90000, "unit": "1대", "basis": "온라인 최저가 밴드 예시" },
+    "parents-health:mbp": { "min": 40000, "max": 70000, "unit": "1박스", "basis": "온라인 최저가 밴드 예시" },
+    "kids-snack:loacker": { "min": 5500, "max": 8000, "unit": "175g 1봉", "basis": "편의점·마트 밴드 예시" },
+    "kids-snack:guca": { "min": 6000, "max": 10000, "unit": "1봉", "basis": "편의점·마트 밴드 예시" },
+    "kids-snack:potato": { "min": 5000, "max": 8000, "unit": "1봉", "basis": "편의점·마트 밴드 예시" },
+    "kids-icecream:terredouce": { "min": 9000, "max": 13000, "unit": "파인트", "basis": "마트 밴드 예시" },
+    "kids-icecream:sangha": { "min": 8000, "max": 11000, "unit": "파인트", "basis": "마트 밴드 예시" },
+    "kids-icecream:lalasweet": { "min": 8000, "max": 12000, "unit": "파인트", "basis": "마트 밴드 예시" },
+    "air-fryer:jaewon": { "min": 35000, "max": 49000, "unit": "3.9L 1대", "basis": "온라인 밴드 예시" },
+    "air-fryer:homeplanet": { "min": 29000, "max": 45000, "unit": "1대", "basis": "온라인 밴드 예시" },
+    "air-fryer:oyeah": { "min": 33000, "max": 48000, "unit": "4.5L 1대", "basis": "온라인 밴드 예시" },
+    "camping-chair:chairone": { "min": 130000, "max": 190000, "unit": "1개", "basis": "온라인 밴드 예시" },
+    "camping-chair:zero": { "min": 120000, "max": 170000, "unit": "1개", "basis": "온라인 밴드 예시" },
+    "camping-chair:mountriver": { "min": 45000, "max": 70000, "unit": "1개", "basis": "온라인 밴드 예시" }
+  }
+}
