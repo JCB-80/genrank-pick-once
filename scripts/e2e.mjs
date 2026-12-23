@@ -10,7 +10,8 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.join(__dirname, '..');
-const BASE = process.env.BASE_URL || 'http://localhost:3100';
+const BASE = (process.env.BASE_URL || 'http://localhost:3100').replace(/\/$/, '');
+const P = process.env.BASE_PATH || ''; // GitHub Pages 하위 경로(/genrank-pick-once) 검증용
 const SHOTS = process.env.SHOT_DIR || path.join(repo, 'screenshots');
 fs.mkdirSync(SHOTS, { recursive: true });
 
@@ -121,21 +122,21 @@ for (const width of WIDTHS) {
 
   // 대표 스크린샷
   if (width === 390) {
-    await page.goto(BASE + '/', { waitUntil: 'load' });
+    await page.goto(BASE + P + '/', { waitUntil: 'load' });
     await page.screenshot({ path: path.join(SHOTS, 'home-390.png'), fullPage: true });
-    await page.goto(BASE + '/pick/parents-beauty/100000/', { waitUntil: 'load' });
+    await page.goto(BASE + P + '/pick/parents-beauty/100000/', { waitUntil: 'load' });
     await page.screenshot({ path: path.join(SHOTS, 'pick-parents-beauty-100k-390.png'), fullPage: true });
-    await page.goto(BASE + '/pick/air-fryer/50000/', { waitUntil: 'load' });
+    await page.goto(BASE + P + '/pick/air-fryer/50000/', { waitUntil: 'load' });
     await page.screenshot({ path: path.join(SHOTS, 'pick-air-fryer-50k-390.png'), fullPage: true });
-    await page.goto(BASE + '/pick/parents-health/50000/', { waitUntil: 'load' });
+    await page.goto(BASE + P + '/pick/parents-health/50000/', { waitUntil: 'load' });
     await page.screenshot({ path: path.join(SHOTS, 'pick-parents-health-50k-390.png'), fullPage: true });
-    await page.goto(BASE + '/brand/sulwhasoo/', { waitUntil: 'load' });
+    await page.goto(BASE + P + '/brand/sulwhasoo/', { waitUntil: 'load' });
     await page.screenshot({ path: path.join(SHOTS, 'brand-sulwhasoo-390.png'), fullPage: true });
   }
   if (width === 320) {
-    await page.goto(BASE + '/pick/parents-beauty/100000/', { waitUntil: 'load' });
+    await page.goto(BASE + P + '/pick/parents-beauty/100000/', { waitUntil: 'load' });
     await page.screenshot({ path: path.join(SHOTS, 'pick-parents-beauty-100k-320.png'), fullPage: true });
-    await page.goto(BASE + '/', { waitUntil: 'load' });
+    await page.goto(BASE + P + '/', { waitUntil: 'load' });
     await page.screenshot({ path: path.join(SHOTS, 'home-320.png'), fullPage: true });
   }
   ok(`${width}px: ${PAGES.length} pages checked (overflow/console/meta/attribution)`);
@@ -150,12 +151,12 @@ for (const width of WIDTHS) {
   page.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
   page.on('pageerror', (e) => errs.push(String(e)));
 
-  await page.goto(BASE + '/', { waitUntil: 'load' });
+  await page.goto(BASE + P + '/', { waitUntil: 'load' });
   await page.waitForTimeout(800);
-  await page.getByRole('button', { name: /^10만원/ }).click();
+  await page.getByRole('button', { name: /10만원/ }).click();
   await page.getByRole('button', { name: /부모님 선물 화장품/ }).click();
   const href = await page.getByTestId('submit-pick').getAttribute('href');
-  if (href !== '/pick/parents-beauty/100000/') fail(`flow: CTA href ${href}`);
+  if (href.replace(P, '') !== '/pick/parents-beauty/100000/') fail(`flow: CTA href ${href}`);
   await page.getByTestId('submit-pick').click();
   await page.waitForURL('**/pick/parents-beauty/100000/');
   await page.waitForTimeout(700);
@@ -192,7 +193,7 @@ for (const width of WIDTHS) {
   else ok(`flow 4: live check → ${live.replace(/\s+/g, ' ').slice(0, 90)}`);
 
   // 브랜드 페이지로 이동
-  await page.locator('a[href^="/brand/"]').first().click();
+  await page.locator('a[href*="/brand/"]').first().click();
   await page.waitForURL('**/brand/**');
   await page.waitForTimeout(350);
   const brandH1 = await page.locator('h1').innerText();
@@ -200,25 +201,25 @@ for (const width of WIDTHS) {
   ok(`flow 5: brand page → ${brandH1}`);
 
   // 예산 바꾸기 링크(내부 per-URL) 존재
-  await page.goto(BASE + '/pick/air-fryer/30000/', { waitUntil: 'load' });
+  await page.goto(BASE + P + '/pick/air-fryer/30000/', { waitUntil: 'load' });
   const afStamp = await page.getByTestId('stamp').innerText();
   const afHead = await page.getByTestId('verdict-headline').innerText();
   if (!/홈플래닛/.test(afHead)) fail(`flow: air-fryer 3만원 headline=${afHead}`);
   ok(`flow 6: air-fryer 3만원 → ${afStamp} · ${afHead}`);
 
-  await page.goto(BASE + '/pick/parents-health/50000/', { waitUntil: 'load' });
+  await page.goto(BASE + P + '/pick/parents-health/50000/', { waitUntil: 'load' });
   const phStamp = await page.getByTestId('stamp').innerText();
   const phHead = await page.getByTestId('verdict-headline').innerText();
   if (!phStamp.includes('사지 마세요')) fail(`flow: parents-health stamp=${phStamp}`);
   ok(`flow 7: parents-health → ${phStamp} · ${phHead}`);
 
   // 직접 입력 예산 (서버 동적)
-  await page.goto(BASE + '/', { waitUntil: 'load' });
+  await page.goto(BASE + P + '/', { waitUntil: 'load' });
   await page.waitForTimeout(800);
   await page.locator('#custom-budget').fill('75000');
   await page.getByRole('button', { name: /캠핑 의자/ }).click();
   const customHref = await page.getByTestId('submit-pick').getAttribute('href');
-  if (customHref !== '/pick/camping-chair/50000/') fail(`flow: custom href=${customHref}`);
+  if (customHref.replace(P, '') !== '/pick/camping-chair/50000/') fail(`flow: custom href=${customHref}`);
   const note = await page.locator('.budget-custom span').innerText();
   if (!note.includes('가까운 칸')) fail(`flow: custom note=${note}`);
   await page.getByTestId('submit-pick').click();
@@ -246,7 +247,7 @@ for (const width of WIDTHS) {
   console.log('\n  판정 표:');
   for (const [key, budgets] of rows) {
     for (const b of budgets) {
-      const r = await page.goto(`${BASE}/pick/${key}/${b}/`, { waitUntil: 'domcontentloaded' });
+      const r = await page.goto(`${BASE}${P}/pick/${key}/${b}/`, { waitUntil: 'domcontentloaded' });
       const stamp = await page.getByTestId('stamp').innerText();
       const head = await page.getByTestId('verdict-headline').innerText();
       console.log(`   ${key.padEnd(15)} ${String(b).padStart(6)}  [${stamp}] ${head}`);
