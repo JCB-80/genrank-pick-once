@@ -9,7 +9,8 @@
     "start": "next start -p 3100",
     "refresh": "node scripts/refresh-data.mjs",
     "test:e2e": "node scripts/e2e.mjs",
-    "og": "node scripts/make-og.mjs"
+    "og": "node scripts/make-og.mjs",
+    "deploy:pages": "bash scripts/deploy-pages.sh"
   },
   "dependencies": {
     "next": "^15.5.31",
