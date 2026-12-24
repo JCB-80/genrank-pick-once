@@ -79,6 +79,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/about/">판정 방법과 한계</Link>
             </div>
             <div>하만코리아 · GenRank 개발·영상 공모전 2027 참가 번호 0545</div>
+            <div className="netlify-credit">
+              <a href="https://www.netlify.com" target="_blank" rel="noopener noreferrer">
+                This site is powered by Netlify
+              </a>
+            </div>
           </div>
         </footer>
       </body>

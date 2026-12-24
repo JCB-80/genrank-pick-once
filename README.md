@@ -205,6 +205,13 @@ docs/screenshots/               대표 스크린샷
 bash scripts/deploy-pages.sh   # 빌드 → gh-pages 푸시 → Pages 활성화 → 실주소 10개 경로 확인
 ```
 
+### Netlify (정적 배포)
+
+`netlify.toml` 에 `NEXT_EXPORT=1` 정적 빌드(`out/`)와 `NEXT_PUBLIC_SITE_URL` 설정이 들어 있습니다. 저장소를 Netlify 에 연결하면 `main` 푸시마다 자동 배포됩니다. 주소: https://genrank-pick-once.netlify.app/
+
+- 모든 페이지 푸터에 「This site is powered by Netlify」(https://www.netlify.com 링크)가 표시됩니다.
+- 무료 플랜(Free)만 사용하며 결제 카드는 등록하지 않습니다.
+
 ### Vercel (서버 모드, 선택)
 
 1. 저장소를 Vercel 에 연결 (Framework: Next.js, 빌드 `npm run build`, 설치 `npm install`).
